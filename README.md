@@ -1,5 +1,7 @@
 # 🚪 Production LLM Gateway
 
+> 📚 **Study project · simulated data.** Built to explore the architecture and trade-offs; figures shown come from simulated scenarios, not from client results. Live demo: https://jhondados.github.io/portfolio/demos/production-llm-gateway/
+
 [![Providers](https://img.shields.io/badge/Providers-6%20(OpenAI%2FGemini%2FAnthropic%2FMistral)-blue)](.) [![Cache Hit](https://img.shields.io/badge/Cache%20Hit%20Rate-68%25-green)](.) [![Cost](https://img.shields.io/badge/Cost%20Savings-78%25-orange)](.)
 
 > **Enterprise LLM gateway** with intelligent routing, semantic caching and fallback chains. **68% cache hit rate** reduces latency by 90%. **78% cost savings** through caching + cheap-model routing.
