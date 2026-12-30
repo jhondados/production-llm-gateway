@@ -1,27 +1,30 @@
-# 🚪 Production LLM Gateway
+# LLM Gateway Study
 
-> 📚 **Study project · simulated data.** Built to explore the architecture and trade-offs; figures shown come from simulated scenarios, not from client results. Live demo: https://jhondados.github.io/portfolio/demos/production-llm-gateway/
+The first part of an LLM gateway: a semantic cache that reuses an answer when a new question is very similar to an earlier one.
 
-[![Providers](https://img.shields.io/badge/Providers-6%20(OpenAI%2FGemini%2FAnthropic%2FMistral)-blue)](.) [![Cache Hit](https://img.shields.io/badge/Cache%20Hit%20Rate-68%25-green)](.) [![Cost](https://img.shields.io/badge/Cost%20Savings-78%25-orange)](.)
+> **Status:** study project. It does not come from client work, and it has no production results.
 
-> **Enterprise LLM gateway** with intelligent routing, semantic caching and fallback chains. **68% cache hit rate** reduces latency by 90%. **78% cost savings** through caching + cheap-model routing.
+**[LLM router and gateway](https://jhondados.github.io/portfolio/demos/llm-router-gateway/)**
 
-## 🏗️ Gateway Architecture
-```
-Client → Rate Limiter → Semantic Cache (68% hit)
-                     → Router (cost/speed/quality)
-                            → OpenAI GPT-4o
-                            → Gemini 1.5 Pro
-                            → Anthropic Claude 3.5
-                            → Mistral Large
-                            → Fallback chain on failure
-       ← Response + Cost tracking + Observability
-```
+The demo runs in the browser. It is a separate implementation in the portfolio repository, with its own method and limits.
 
-## 📊 Cost Optimization Results
-| Strategy | Savings | Latency Impact |
-|---------|---------|----------------|
-| Semantic cache | 68% | -90% (cache hit) |
-| Smart routing (cheap models) | 23% | +5% |
-| Request batching | 12% | +200ms avg |
-| **Total** | **78%** | **Net -60% avg** |
+## What is in the repository
+
+- `gateway/router.py`: the request format, a price table by model and the cache with Redis and sentence embeddings.
+
+## Known limits
+
+- The API has no routes and does not call any model provider yet.
+- Routing, rate limits and fallback are not implemented.
+- The cache compares at most 100 stored questions and lists all keys in Redis, which does not suit large volumes.
+- The prices are fixed in the code and may be out of date.
+- Savings and latency were not measured.
+- There are no automated tests.
+
+## License
+
+[MIT](LICENSE)
+
+---
+
+Jhon Martinez · [LinkedIn](https://www.linkedin.com/in/jhon-e-martinez/) · [Portfolio](https://jhondados.github.io/portfolio/)
